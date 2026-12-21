@@ -510,7 +510,7 @@ impl SavedData {
     /// Get an adapter for this data which implements `Read`.
     ///
     /// If the data is in a file, the file is opened in read-only mode.
-    pub fn readable(&self) -> io::Result<DataReader> {
+    pub fn readable(&self) -> io::Result<DataReader<'_>> {
         use self::SavedData::*;
 
         match *self {

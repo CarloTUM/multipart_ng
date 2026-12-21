@@ -72,7 +72,7 @@ impl HttpBuffer {
     }
 
     /// Get a `ServerRequest` wrapping the data in this buffer.
-    pub fn for_server(&self) -> ServerRequest {
+    pub fn for_server(&self) -> ServerRequest<'_> {
         ServerRequest {
             data: &self.buf,
             boundary: &self.boundary,
