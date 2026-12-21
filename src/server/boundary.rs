@@ -415,7 +415,7 @@ mod test {
                 let src = ChunkReader { data: &body, chunk };
                 let mut reader = BoundaryReader::from_reader(src, BOUNDARY);
 
-                assert_eq!(reader.consume_boundary().unwrap(), true);
+                assert!(reader.consume_boundary().unwrap());
 
                 let mut read = Vec::new();
                 reader.read_to_end(&mut read).unwrap();
@@ -424,7 +424,7 @@ mod test {
                         "content_len: {} chunk: {} read {} bytes, ends with {:?}",
                         content_len, chunk, read.len(), &read[read.len().saturating_sub(4)..]);
 
-                assert_eq!(reader.consume_boundary().unwrap(), false);
+                assert!(!reader.consume_boundary().unwrap());
             }
         }
     }
@@ -440,7 +440,7 @@ mod test {
         let mut reader = BoundaryReader::from_reader(&mut body, BOUNDARY);
 
         debug!("Consume 1");
-        assert_eq!(reader.consume_boundary().unwrap(), false);
+        assert!(!reader.consume_boundary().unwrap());
 
         debug!("Read 1");
         let _ = reader.read_to_string(buf).unwrap();
@@ -448,7 +448,7 @@ mod test {
         buf.clear();
 
         debug!("Consume 2");
-        assert_eq!(reader.consume_boundary().unwrap(), false);
+        assert!(!reader.consume_boundary().unwrap());
     }
 
     #[test]
@@ -464,7 +464,7 @@ mod test {
 
 
         debug!("Consume 1");
-        assert_eq!(reader.consume_boundary().unwrap(), true);
+        assert!(reader.consume_boundary().unwrap());
 
         debug!("Read 1");
         let _ = reader.read_to_string(buf).unwrap();
@@ -472,7 +472,7 @@ mod test {
         buf.clear();
 
         debug!("Consume 2");
-        assert_eq!(reader.consume_boundary().unwrap(), false);
+        assert!(!reader.consume_boundary().unwrap());
 
         debug!("Read 2 (empty)");
         let _ = reader.read_to_string(buf).unwrap();
@@ -492,7 +492,7 @@ mod test {
         let mut reader = BoundaryReader::from_reader(&mut body, BOUNDARY);
 
         debug!("Consume 1");
-        assert_eq!(reader.consume_boundary().unwrap(), true);
+        assert!(reader.consume_boundary().unwrap());
 
         debug!("Read 1");
 
@@ -507,7 +507,7 @@ mod test {
         buf.clear();
 
         debug!("Consume 2");
-        assert_eq!(reader.consume_boundary().unwrap(), true);
+        assert!(reader.consume_boundary().unwrap());
 
         debug!("Read 2");
         let _ = reader.read_to_string(buf).unwrap();
@@ -515,7 +515,7 @@ mod test {
         buf.clear();
 
         debug!("Consume 3");
-        assert_eq!(reader.consume_boundary().unwrap(), false);
+        assert!(!reader.consume_boundary().unwrap());
 
         debug!("Read 3 (empty)");
         let _ = reader.read_to_string(buf).unwrap();
@@ -536,7 +536,7 @@ mod test {
         let mut reader = BoundaryReader::from_reader(&mut body, BOUNDARY);
 
         debug!("Consume 1");
-        assert_eq!(reader.consume_boundary().unwrap(), true);
+        assert!(reader.consume_boundary().unwrap());
 
         debug!("Read 1");
 
@@ -550,7 +550,7 @@ mod test {
         buf.clear();
 
         debug!("Consume 2");
-        assert_eq!(reader.consume_boundary().unwrap(), true);
+        assert!(reader.consume_boundary().unwrap());
 
         debug!("Read 2");
         let _ = reader.read_to_string(buf).unwrap();
@@ -558,7 +558,7 @@ mod test {
         buf.clear();
 
         debug!("Consume 3");
-        assert_eq!(reader.consume_boundary().unwrap(), false);
+        assert!(!reader.consume_boundary().unwrap());
 
         debug!("Read 3 (empty)");
         let _ = reader.read_to_string(buf).unwrap();
@@ -579,7 +579,7 @@ mod test {
         let mut reader = BoundaryReader::from_reader(&mut body, BOUNDARY);
 
         debug!("Consume 1");
-        assert_eq!(reader.consume_boundary().unwrap(), true);
+        assert!(reader.consume_boundary().unwrap());
 
         debug!("Read 1");
 
@@ -593,7 +593,7 @@ mod test {
         buf.clear();
 
         debug!("Consume 2");
-        assert_eq!(reader.consume_boundary().unwrap(), true);
+        assert!(reader.consume_boundary().unwrap());
 
         debug!("Read 2");
         let _ = reader.read_to_string(buf).unwrap();
@@ -623,15 +623,15 @@ mod test {
         let mut body: &[u8] = b"--boundary\r\nfield1\r\n--boundary\r\nfield2\r\n--boundary--";
         let mut reader = BoundaryReader::from_reader(&mut body, "boundary");
 
-        assert_eq!(reader.consume_boundary().unwrap(), true);
+        assert!(reader.consume_boundary().unwrap());
         // skip `field1`
-        assert_eq!(reader.consume_boundary().unwrap(), true);
+        assert!(reader.consume_boundary().unwrap());
 
         let mut buf = String::new();
         reader.read_to_string(&mut buf).unwrap();
         assert_eq!(buf, "field2");
 
-        assert_eq!(reader.consume_boundary().unwrap(), false);
+        assert!(!reader.consume_boundary().unwrap());
     }
 
     #[cfg(feature = "bench")]
