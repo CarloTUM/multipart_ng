@@ -5,6 +5,8 @@ authors = [
     "Austin Bonander <austin.bonander@gmail.com>",
     "Carlo Deutschmann <deutschmanncarlo@gmail.com>",
 ]
+edition = "2015"
+autobins = false
 description = "Maintained drop-in fork of `multipart` 0.18.0: client- and server-side multipart/form-data (HTTP file upload) handling with a synchronous std::io API. Fixes the trailing_semicolon_in_macro future-incompatibility warning."
 documentation = "https://docs.rs/multipart_ng"
 readme = "README.md"
