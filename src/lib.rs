@@ -28,7 +28,7 @@
 //! * `server`: The server-side abstractions for parsing multipart requests.
 //!
 //! * `mock`: Provides mock implementations of core `client` and `server` traits for debugging
-//! or non-standard use.
+//!   or non-standard use.
 //!
 //! * `hyper`: Integration with the [Hyper](https://crates.io/crates/hyper) HTTP library
 //! (0.9 and 0.10 only, the old synchronous API) for client and/or server depending on which

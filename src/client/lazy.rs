@@ -570,7 +570,7 @@ mod test {
         second.read_to_end(&mut body).unwrap();
         assert!(body.is_empty());
 
-        let mut empty = Multipart::new().prepare().unwrap();
+        let empty = Multipart::new().prepare().unwrap();
         assert!(!empty.boundary().is_empty());
     }
 
