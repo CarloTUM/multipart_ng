@@ -15,7 +15,7 @@ use std::io::prelude::*;
 use std::fs::{self, File, OpenOptions};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
-use std::{cmp, env, io, mem, str, u32, u64};
+use std::{cmp, env, io, mem, str};
 use tempfile;
 
 use server::field::{FieldHeaders, MultipartField, MultipartData, ReadEntry, ReadEntryResult};
