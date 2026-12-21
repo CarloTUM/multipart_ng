@@ -411,7 +411,7 @@ mod test {
             body.extend_from_slice(&content);
             body.extend_from_slice(b"\r\n--boundary--");
 
-            for &chunk in &[usize::max_value(), 1021] {
+            for &chunk in &[usize::MAX, 1021] {
                 let src = ChunkReader { data: &body, chunk };
                 let mut reader = BoundaryReader::from_reader(src, BOUNDARY);
 
